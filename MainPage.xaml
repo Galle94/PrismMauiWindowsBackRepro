@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PrismMauiWindowsBackRepro.MainPage"
+             Title="Master Page"
+             BackgroundColor="#F3F5FF">
+
+    <Grid ColumnDefinitions="420,*"
+          RowDefinitions="Auto,*">
+        <Border Grid.RowSpan="2"
+                BackgroundColor="White"
+                StrokeThickness="0" />
+
+        <VerticalStackLayout Padding="32,28"
+                             Spacing="24">
+            <Label Text="Master Page"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   TextColor="#1D2140" />
+
+            <Label Text="This page stays in the back stack. Open the detail page and use the detail back button to observe the Windows transition."
+                   FontSize="16"
+                   TextColor="#565D80" />
+
+            <Button Text="Open Detail Page"
+                    Command="{Binding OpenReproCommand}"
+                    BackgroundColor="#7354FF"
+                    TextColor="White"
+                    CornerRadius="14"
+                    HeightRequest="56" />
+
+            <Button Text="Clear Diagnostics"
+                    Clicked="OnClearDiagnosticsClicked"
+                    BackgroundColor="#EEF1FF"
+                    TextColor="#3D4673"
+                    CornerRadius="14"
+                    HeightRequest="56" />
+        </VerticalStackLayout>
+
+        <Grid Grid.Column="1"
+              Padding="28,20,28,28"
+              RowDefinitions="Auto,*">
+            <Grid ColumnDefinitions="80,*"
+                  HeightRequest="64">
+                <Border WidthRequest="58"
+                        HeightRequest="58"
+                        BackgroundColor="White"
+                        StrokeThickness="0"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        StrokeShape="RoundRectangle 18">
+                    <Label Text="&#x2039;"
+                           FontSize="32"
+                           TextColor="#7354FF"
+                           HorizontalTextAlignment="Center"
+                           VerticalTextAlignment="Center" />
+                </Border>
+
+                <Border Grid.Column="1"
+                        BackgroundColor="White"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 18">
+                    <Grid ColumnDefinitions="Auto,*"
+                          Padding="18,0">
+                        <Label Text="&#x1F50D;"
+                               FontSize="20"
+                               TextColor="#888FAC"
+                               VerticalTextAlignment="Center" />
+                        <Label Grid.Column="1"
+                               Text="Search"
+                               FontSize="18"
+                               TextColor="#888FAC"
+                               VerticalTextAlignment="Center"
+                               Margin="14,0,0,0" />
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <Border Grid.Row="1"
+                    Margin="0,28,0,0"
+                    BackgroundColor="#E8EBFF"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 24">
+                <Grid Padding="20"
+                      RowDefinitions="Auto,*">
+                    <Label Text="Diagnostics"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="#1D2140" />
+
+                    <CollectionView Grid.Row="1"
+                                    x:Name="DiagnosticsList"
+                                    Margin="0,14,0,0"
+                                    SelectionMode="None">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Label Text="{Binding .}"
+                                       FontSize="14"
+                                       TextColor="#3D4673"
+                                       LineBreakMode="WordWrap"
+                                       Margin="0,0,0,8" />
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</ContentPage>

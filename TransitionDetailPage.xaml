@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<local:DiagnosticContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                             xmlns:local="clr-namespace:PrismMauiWindowsBackRepro"
+                             x:Class="PrismMauiWindowsBackRepro.TransitionDetailPage"
+                             Title="Detail Page"
+                             BackgroundColor="#F3F5FF">
+
+    <Grid ColumnDefinitions="420,*"
+          RowDefinitions="*">
+        <Border Grid.Column="0"
+                BackgroundColor="White"
+                StrokeThickness="0" />
+
+        <VerticalStackLayout Grid.Column="0"
+                             Padding="20,18,20,20"
+                             Spacing="18">
+            <Grid ColumnDefinitions="Auto,*">
+                <Button Text="&#x2039;"
+                        Command="{Binding GoBackCommand}"
+                        FontSize="28"
+                        WidthRequest="40"
+                        HeightRequest="40"
+                        Padding="0"
+                        BackgroundColor="Transparent"
+                        TextColor="#1D2140" />
+
+                <Label Grid.Column="1"
+                       Text="Detail Page"
+                       FontSize="24"
+                       FontAttributes="Bold"
+                       VerticalTextAlignment="Center"
+                       TextColor="#1D2140"
+                       Margin="10,0,0,0" />
+            </Grid>
+
+            <Grid ColumnDefinitions="*,64">
+                <Border BackgroundColor="White"
+                        Stroke="#E7E8F3"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 14"
+                        HeightRequest="60">
+                    <Grid ColumnDefinitions="Auto,*"
+                          Padding="16,0">
+                        <Label Text="&#x1F50D;"
+                               FontSize="20"
+                               TextColor="#888FAC"
+                               VerticalTextAlignment="Center" />
+                        <Label Grid.Column="1"
+                               Text="Search"
+                               FontSize="18"
+                               TextColor="#888FAC"
+                               VerticalTextAlignment="Center"
+                               Margin="14,0,0,0" />
+                    </Grid>
+                </Border>
+
+                <Border Grid.Column="1"
+                        Margin="12,0,0,0"
+                        BackgroundColor="White"
+                        Stroke="#E7E8F3"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 14">
+                    <Label Text="&#x2630;"
+                           FontSize="22"
+                           TextColor="#7354FF"
+                           HorizontalTextAlignment="Center"
+                           VerticalTextAlignment="Center" />
+                </Border>
+            </Grid>
+
+            <Border BackgroundColor="#FF1515"
+                    StrokeThickness="0"
+                    HeightRequest="44"
+                    IsVisible="{Binding IsTakingOfflineOrders}">
+                <Label Text="{Binding OfflineBannerText}"
+                       TextColor="White"
+                       FontSize="18"
+                       FontAttributes="Bold"
+                       HorizontalTextAlignment="Center"
+                       VerticalTextAlignment="Center" />
+            </Border>
+
+            <Label Text="Primary Items"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="#1D2140"
+                   Margin="0,12,0,0" />
+
+            <CollectionView ItemsSource="{Binding PrimaryItems}"
+                            HeightRequest="220"
+                            SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Margin="0,0,0,10"
+                                Padding="16,14"
+                                BackgroundColor="#F8F9FF"
+                                Stroke="#E7E8F3"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 16">
+                            <Label Text="{Binding .}"
+                                   FontSize="17"
+                                   TextColor="#353B59" />
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Label Text="Secondary Items"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="#1D2140"
+                   Margin="0,8,0,0" />
+
+            <CollectionView ItemsSource="{Binding SecondaryItems}"
+                            SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid ColumnDefinitions="*,Auto"
+                              Padding="0,6">
+                            <Label Text="{Binding .}"
+                                   FontSize="16"
+                                   TextColor="#565D80" />
+                            <Label Grid.Column="1"
+                                   Text="Open"
+                                   FontSize="16"
+                                   TextColor="#7354FF" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+
+        <Grid Grid.Column="1"
+              Padding="28,20,28,28"
+              RowDefinitions="Auto,*">
+            <Grid ColumnDefinitions="80,*">
+                <Border WidthRequest="58"
+                        HeightRequest="58"
+                        BackgroundColor="White"
+                        StrokeThickness="0"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        StrokeShape="RoundRectangle 18">
+                    <Label Text="&#x2039;"
+                           FontSize="32"
+                           TextColor="#7354FF"
+                           HorizontalTextAlignment="Center"
+                           VerticalTextAlignment="Center" />
+                </Border>
+
+                <Border Grid.Column="1"
+                        BackgroundColor="White"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 18">
+                    <Grid ColumnDefinitions="Auto,*"
+                          Padding="18,0">
+                        <Label Text="&#x1F50D;"
+                               FontSize="20"
+                               TextColor="#888FAC"
+                               VerticalTextAlignment="Center" />
+                        <Label Grid.Column="1"
+                               Text="Search"
+                               FontSize="18"
+                               TextColor="#888FAC"
+                               VerticalTextAlignment="Center"
+                               Margin="14,0,0,0" />
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <Border Grid.Row="1"
+                    Margin="0,28,0,0"
+                    BackgroundColor="#E8EBFF"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 24" />
+        </Grid>
+    </Grid>
+</local:DiagnosticContentPage>
